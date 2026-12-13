@@ -34,9 +34,12 @@ TEST_PATH = BASE_DIR / "dataset" / "processed" / "test.csv"
 MODEL_PATH = BASE_DIR / "models" / "best_model.joblib"
 IMPORTANCE_PATH = BASE_DIR / "results" / "feature_importance.csv"
 
+SEQUENCE_PATH = BASE_DIR / "results" / "login_failure_success_sequences.csv"
+SEQUENCE_USER_PATH = BASE_DIR / "results" / "login_sequence_user_summary.csv"
+SEQUENCE_IP_PATH = BASE_DIR / "results" / "login_sequence_ip_summary.csv"
+
 THRESHOLD = 0.80
 
-# Icons come from the Lucide library (https://lucide.dev), loaded from jsDelivr.
 ICON_URL = "https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/{}.svg"
 
 NAV_ITEMS = [
@@ -66,8 +69,6 @@ st.markdown("""
     --border: #E9EBEF;
 }
 
-/* GENERAL */
-
 html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
 }
@@ -82,11 +83,6 @@ html, body, [class*="css"] {
     padding: 4rem 2rem 3rem;
 }
 
-
-/* =========================================================
-   SIDEBAR
-========================================================= */
-
 [data-testid="stSidebar"] {
     background: #FFFFFF !important;
     border-right: 1px solid #E9EBEF;
@@ -100,19 +96,11 @@ html, body, [class*="css"] {
     border-color: #EEEEEE;
 }
 
-
-/* Hide the sidebar collapse arrows on desktop (kept on phones) */
-
 @media(min-width: 769px) {
     [data-testid="stSidebarCollapseButton"] {
         display: none !important;
     }
 }
-
-
-/* =========================================================
-   CUSTOM SIDEBAR NAVIGATION
-========================================================= */
 
 [data-testid="stSidebar"] [data-testid="stButton"] {
     width: 100%;
@@ -137,8 +125,6 @@ html, body, [class*="css"] {
     text-align: left;
 }
 
-/* Inactive navigation */
-
 [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
     background: #FFFFFF !important;
     color: #626B76 !important;
@@ -146,15 +132,11 @@ html, body, [class*="css"] {
     box-shadow: none !important;
 }
 
-/* Hover */
-
 [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
     background: #EEF3FF !important;
     color: #1764F5 !important;
     border-color: #EEF3FF !important;
 }
-
-/* Active navigation */
 
 [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] {
     background: #1764F5 !important;
@@ -164,17 +146,10 @@ html, body, [class*="css"] {
     box-shadow: 0 3px 8px rgba(23,100,245,0.15) !important;
 }
 
-/* Navigation text */
-
 [data-testid="stSidebar"] [data-testid="stButton"] button p {
     font-size: 13px;
     margin: 0;
 }
-
-
-/* =========================================================
-   SIDEBAR FILTERS
-========================================================= */
 
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
     font-size: 11px;
@@ -188,11 +163,6 @@ html, body, [class*="css"] {
     border-color: #E4E7EB;
     border-radius: 7px;
 }
-
-
-/* =========================================================
-   MAIN PAGE HEADINGS
-========================================================= */
 
 .main-title {
     font-size: 21px;
@@ -216,7 +186,6 @@ html, body, [class*="css"] {
     margin-bottom: 13px;
 }
 
-
 .project-title {
     display: flex;
     align-items: center;
@@ -228,11 +197,6 @@ html, body, [class*="css"] {
     margin-bottom: 20px;
     border-bottom: 1px solid #E9EBEF;
 }
-
-
-/* =========================================================
-   METRIC CARDS
-========================================================= */
 
 .metric-card {
     background: #FFFFFF;
@@ -267,11 +231,6 @@ html, body, [class*="css"] {
     margin-top: 5px;
 }
 
-
-/* =========================================================
-   STATUS
-========================================================= */
-
 .status-pill {
     display: inline-block;
     background: #EAF1FF;
@@ -282,11 +241,6 @@ html, body, [class*="css"] {
     font-weight: 700;
 }
 
-
-/* =========================================================
-   CHARTS
-========================================================= */
-
 [data-testid="stPlotlyChart"] {
     background: #FFFFFF;
     border: 1px solid #ECEEF1;
@@ -295,21 +249,11 @@ html, body, [class*="css"] {
     box-shadow: 0 2px 8px rgba(0,0,0,.02);
 }
 
-
-/* =========================================================
-   TABLES
-========================================================= */
-
 [data-testid="stDataFrame"] {
     border: 1px solid #ECEEF1;
     border-radius: 10px;
     overflow: hidden;
 }
-
-
-/* =========================================================
-   MAIN CONTENT BUTTONS
-========================================================= */
 
 [data-testid="stMain"] .stButton button,
 [data-testid="stMain"] .stDownloadButton button {
@@ -327,16 +271,13 @@ html, body, [class*="css"] {
     color: #FFFFFF;
 }
 
-
-.icon {
+.lucide-icon {
     display: inline-block;
     flex-shrink: 0;
     background-color: currentColor;
     mask: var(--icon) center / contain no-repeat;
     -webkit-mask: var(--icon) center / contain no-repeat;
 }
-
-/* GENERAL */
 
 hr {
     border-color: #E9EBEF;
@@ -346,6 +287,45 @@ hr {
     .block-container {
         padding: 1rem;
     }
+}
+
+/* Plotly toolbar - high visibility */
+.js-plotly-plot .modebar-container {
+    opacity: 1 !important;
+}
+
+.js-plotly-plot .modebar {
+    background: transparent !important;
+    opacity: 1 !important;
+}
+
+.js-plotly-plot .modebar-btn {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    opacity: 1 !important;
+    border-radius: 5px !important;
+    margin: 2px !important;
+    padding: 4px !important;
+    box-shadow: none !important;
+}
+
+.js-plotly-plot .modebar-btn svg {
+    opacity: 1 !important;
+}
+
+.js-plotly-plot .modebar-btn svg path {
+    fill: #334155 !important;
+    stroke: #334155 !important;
+}
+
+.js-plotly-plot .modebar-btn:hover {
+    background-color: #dbeafe !important;
+    color: #1d4ed8 !important;
+}
+
+.js-plotly-plot .modebar-btn:hover svg path {
+    fill: #1d4ed8 !important;
+    stroke: #1d4ed8 !important;
 }
 
 </style>
@@ -369,7 +349,7 @@ st.html(f"<style>{nav_css}</style>")
 # =========================================================
 
 def to_bool(series):
-    """Convert True/False, 1/0 or yes/no values to booleans. Blanks become False."""
+    """Convert True/False, 1/0 or yes/no values to booleans."""
 
     return (
         series.astype(str)
@@ -380,15 +360,13 @@ def to_bool(series):
 
 
 def icon(name, size=16):
-
     return (
-        f'<span class="icon" style="--icon:url({ICON_URL.format(name)});'
+        f'<span class="lucide-icon" style="--icon:url({ICON_URL.format(name)});'
         f'width:{size}px;height:{size}px;"></span>'
     )
 
 
 def metric_card(label, value, note="", icon_name="activity"):
-
     st.html(
         '<div class="metric-card">'
         f'<div class="metric-label">{icon(icon_name)}{label}</div>'
@@ -399,21 +377,26 @@ def metric_card(label, value, note="", icon_name="activity"):
 
 
 def section_title(text):
-
     st.html(f'<div class="section-title">{text}</div>')
 
 
 def show_chart(fig, height=330):
-
-    st.plotly_chart(chart_layout(fig, height), width="stretch")
+    st.plotly_chart(
+        chart_layout(fig, height),
+        width="stretch",
+        config={
+            "displaylogo": False,
+            "modeBarButtonsToRemove": ["select2d", "lasso2d", "autoScale2d"]
+        }
+    )
 
 
 def chart_layout(fig, height=330):
-
     fig.update_layout(
         template="plotly_white",
         height=height,
-        margin=dict(l=15, r=15, t=45, b=15),
+        margin=dict(l=15, r=15, t=75, b=15),
+        title=dict(y=0.91, yanchor="middle", x=0.02),
         font=dict(
             family="Inter",
             color="#344454",
@@ -437,7 +420,6 @@ def chart_layout(fig, height=330):
 
 
 def page_heading(title, subtitle):
-
     st.html(
         '<div class="project-title">'
         'Campus Wi-Fi Login Abuse Detection</div>'
@@ -487,6 +469,59 @@ def load_model():
 
 
 # =========================================================
+# NEW: SEQUENCE ANALYSIS DATA LOADERS
+# =========================================================
+
+@st.cache_data
+def load_sequence_data():
+
+    seq = pd.read_csv(
+        SEQUENCE_PATH,
+        dtype={"User ID": "string"}
+    )
+
+    seq["Login Timestamp"] = pd.to_datetime(
+        seq["Login Timestamp"],
+        errors="coerce",
+        utc=True
+    )
+
+    bool_columns = [
+        "New IP Compared to Previous Success",
+        "New Browser Compared to Previous Success",
+        "New OS Compared to Previous Success",
+        "Is Account Takeover"
+    ]
+
+    for col in bool_columns:
+        if col in seq.columns:
+            seq[col] = to_bool(seq[col])
+
+    if "Recent Failed Attempts" in seq.columns:
+        seq["Recent Failed Attempts"] = pd.to_numeric(
+            seq["Recent Failed Attempts"],
+            errors="coerce"
+        ).fillna(0)
+
+    seq = seq.dropna(subset=["Login Timestamp"])
+
+    return seq
+
+
+@st.cache_data
+def load_sequence_user_summary():
+    return pd.read_csv(
+        SEQUENCE_USER_PATH,
+        dtype={"User ID": "string"}
+    )
+
+
+@st.cache_data
+def load_sequence_ip_summary():
+    return pd.read_csv(SEQUENCE_IP_PATH)
+
+
+# =========================================================
 # APPLICATION DATA
 # =========================================================
 
@@ -497,12 +532,18 @@ try:
     importance_df = load_importance()
     model = load_model()
 
+    # NEW: Load sequence-analysis results
+    sequence_df = load_sequence_data()
+    sequence_user_df = load_sequence_user_summary()
+    sequence_ip_df = load_sequence_ip_summary()
+
 except Exception as e:
 
     st.error(f"Unable to load project files: {e}")
 
     st.info(
-        "Check dataset/processed, models and results folders."
+        "Check dataset/processed, models and results folders. "
+        "Also verify that all three sequence-analysis CSV files exist."
     )
 
     st.stop()
@@ -518,7 +559,10 @@ def create_test_predictions(_model, data, threshold):
     if hasattr(_model, "feature_names_in_"):
         X = data[list(_model.feature_names_in_)]
     else:
-        X = data.drop(columns=["Is Account Takeover"], errors="ignore")
+        X = data.drop(
+            columns=["Is Account Takeover"],
+            errors="ignore"
+        )
 
     y = to_bool(
         data["Is Account Takeover"]
@@ -564,10 +608,6 @@ except Exception as e:
 
 with st.sidebar:
 
-    # -----------------------------------------------------
-    # MAIN MENU
-    # -----------------------------------------------------
-
     st.html(
         '<div style="font-size:10px;font-weight:700;color:#9299A3;'
         'letter-spacing:1.5px;margin:15px 0;">MAIN MENU</div>'
@@ -593,10 +633,6 @@ with st.sidebar:
     page = st.session_state.active_page
 
     st.markdown("---")
-
-    # -----------------------------------------------------
-    # DATA FILTERS
-    # -----------------------------------------------------
 
     st.html(
         '<div style="font-size:10px;font-weight:700;color:#9299A3;'
@@ -637,10 +673,6 @@ with st.sidebar:
     )
 
     st.markdown("---")
-
-    # -----------------------------------------------------
-    # MODEL STATUS
-    # -----------------------------------------------------
 
     st.html(
         '<div style="padding:8px 3px;">'
@@ -1029,6 +1061,228 @@ elif page == "Login Analytics":
         hide_index=True
     )
 
+    # =====================================================
+    # NEW: LOGIN FAILURE-TO-SUCCESS SEQUENCE ANALYSIS
+    # =====================================================
+
+    st.markdown("---")
+
+    section_title("Login failure-to-success sequence analysis")
+
+    st.caption(
+        "Analysis of successful logins that were preceded by failed login attempts. "
+        "These results are calculated separately from the Random Forest model."
+    )
+
+    # Apply the selected date range to the sequence records.
+    # Country and device filters are not applied because these
+    # sequence output files do not contain those columns.
+
+    sequence_filtered = sequence_df.copy()
+
+    if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
+
+        seq_start, seq_end = date_range
+
+        sequence_filtered = sequence_filtered[
+            (sequence_filtered["Login Timestamp"].dt.date >= seq_start)
+            &
+            (sequence_filtered["Login Timestamp"].dt.date <= seq_end)
+        ]
+
+    sequence_total = len(sequence_filtered)
+
+    sequence_users = (
+        sequence_filtered["User ID"].nunique()
+        if "User ID" in sequence_filtered.columns
+        else 0
+    )
+
+    repeated_failures = (
+        int(
+            (sequence_filtered["Recent Failed Attempts"] >= 3).sum()
+        )
+        if "Recent Failed Attempts" in sequence_filtered.columns
+        else 0
+    )
+
+    new_ip = (
+        int(
+            sequence_filtered[
+                "New IP Compared to Previous Success"
+            ].sum()
+        )
+        if "New IP Compared to Previous Success" in sequence_filtered.columns
+        else 0
+    )
+
+    new_browser = (
+        int(
+            sequence_filtered[
+                "New Browser Compared to Previous Success"
+            ].sum()
+        )
+        if "New Browser Compared to Previous Success" in sequence_filtered.columns
+        else 0
+    )
+
+    new_os = (
+        int(
+            sequence_filtered[
+                "New OS Compared to Previous Success"
+            ].sum()
+        )
+        if "New OS Compared to Previous Success" in sequence_filtered.columns
+        else 0
+    )
+
+    # First row of sequence metrics
+
+    s1, s2, s3 = st.columns(3)
+
+    with s1:
+        metric_card(
+            "FAILURE-TO-SUCCESS SEQUENCES",
+            f"{sequence_total:,}",
+            "Successful logins preceded by failures",
+            icon_name="git-merge"
+        )
+
+    with s2:
+        metric_card(
+            "UNIQUE USERS",
+            f"{sequence_users:,}",
+            "Users represented in sequences",
+            icon_name="users"
+        )
+
+    with s3:
+        metric_card(
+            "3+ RECENT FAILURES",
+            f"{repeated_failures:,}",
+            "Sequences with at least 3 recent failures",
+            icon_name="triangle-alert"
+        )
+
+    # Second row of sequence metrics
+
+    s4, s5, s6 = st.columns(3)
+
+    with s4:
+        metric_card(
+            "NEW IP ADDRESS",
+            f"{new_ip:,}",
+            "Compared with previous successful login",
+            icon_name="globe"
+        )
+
+    with s5:
+        metric_card(
+            "NEW BROWSER",
+            f"{new_browser:,}",
+            "Compared with previous successful login",
+            icon_name="monitor"
+        )
+
+    with s6:
+        metric_card(
+            "NEW OPERATING SYSTEM",
+            f"{new_os:,}",
+            "Compared with previous successful login",
+            icon_name="laptop"
+        )
+
+    # Sequence charts
+
+    left, right = st.columns(2)
+
+    with left:
+
+        section_title("Behavioural signal distribution")
+
+        signal_data = pd.DataFrame({
+            "Signal": [
+                "3+ recent failures",
+                "New IP address",
+                "New browser",
+                "New operating system"
+            ],
+            "Events": [
+                repeated_failures,
+                new_ip,
+                new_browser,
+                new_os
+            ]
+        })
+
+        fig = px.bar(
+            signal_data,
+            x="Events",
+            y="Signal",
+            orientation="h",
+            color_discrete_sequence=["#1764F5"]
+        )
+
+        fig.update_layout(
+            title="Frequency of behavioural indicators",
+            xaxis_title="Number of events",
+            yaxis_title=""
+        )
+
+        show_chart(fig, 340)
+
+    with right:
+
+        section_title("Daily failure-to-success sequences")
+
+        if not sequence_filtered.empty:
+
+            daily_sequences = (
+                sequence_filtered
+                .assign(
+                    Date=sequence_filtered["Login Timestamp"].dt.date
+                )
+                .groupby("Date")
+                .size()
+                .reset_index(name="Sequences")
+            )
+
+            fig = px.line(
+                daily_sequences,
+                x="Date",
+                y="Sequences",
+                markers=True,
+                color_discrete_sequence=["#1764F5"]
+            )
+
+            fig.update_layout(
+                title="Daily sequence trend",
+                xaxis_title="Date",
+                yaxis_title="Number of sequences"
+            )
+
+            show_chart(fig, 340)
+
+        else:
+            st.info("No sequences found for the selected date range.")
+
+    section_title("Understanding the sequence indicators")
+
+    st.markdown("""
+    - **Repeated failures:** Multiple unsuccessful login attempts before a successful login.
+    - **New IP address:** The successful login uses a different IP address compared with the previous successful login.
+    - **New browser:** Browser information differs from the previous successful login.
+    - **New operating system:** Operating system information differs from the previous successful login.
+
+    These indicators help identify unusual authentication behaviour. A new IP address,
+    browser or operating system does not automatically mean an account has been compromised.
+    """)
+
+    st.info(
+        "Sequence analysis identifies behavioural indicators, not confirmed attacks. "
+        "Multiple indicators and additional context should be reviewed before classifying an event as suspicious."
+    )
+
 
 # =========================================================
 # PAGE 3 - THREAT DETECTION
@@ -1103,7 +1357,6 @@ elif page == "Threat Detection":
             [column for column in display_columns if column in alerts.columns]
         ].copy()
 
-        # Shown as a percentage
         display_alerts["Risk Score"] = (
             display_alerts["Risk Score"] * 100
         ).round(2)
@@ -1152,6 +1405,191 @@ elif page == "Threat Detection":
         "prediction, not confirmed malicious activity."
     )
 
+    # =====================================================
+    # NEW: INDEPENDENT SEQUENCE INDICATORS IN THREAT PAGE
+    # =====================================================
+
+    st.markdown("---")
+
+    section_title("Independent login sequence indicators")
+
+    st.caption(
+        "These indicators come from the separate sequence-analysis process. "
+        "They are not additional Random Forest alerts."
+    )
+
+    total_sequences = len(sequence_df)
+
+    unique_sequence_users = (
+        sequence_df["User ID"].nunique()
+        if "User ID" in sequence_df.columns
+        else 0
+    )
+
+    repeated_failure_events = (
+        int(
+            (sequence_df["Recent Failed Attempts"] >= 3).sum()
+        )
+        if "Recent Failed Attempts" in sequence_df.columns
+        else 0
+    )
+
+    new_ip_events = (
+        int(
+            sequence_df[
+                "New IP Compared to Previous Success"
+            ].sum()
+        )
+        if "New IP Compared to Previous Success" in sequence_df.columns
+        else 0
+    )
+
+    new_browser_events = (
+        int(
+            sequence_df[
+                "New Browser Compared to Previous Success"
+            ].sum()
+        )
+        if "New Browser Compared to Previous Success" in sequence_df.columns
+        else 0
+    )
+
+    new_os_events = (
+        int(
+            sequence_df[
+                "New OS Compared to Previous Success"
+            ].sum()
+        )
+        if "New OS Compared to Previous Success" in sequence_df.columns
+        else 0
+    )
+
+    q1, q2, q3 = st.columns(3)
+
+    with q1:
+        metric_card(
+            "TOTAL SEQUENCES",
+            f"{total_sequences:,}",
+            "Failure-to-success events",
+            icon_name="git-merge"
+        )
+
+    with q2:
+        metric_card(
+            "UNIQUE USERS",
+            f"{unique_sequence_users:,}",
+            "Users in sequence records",
+            icon_name="users"
+        )
+
+    with q3:
+        metric_card(
+            "3+ FAILURE EVENTS",
+            f"{repeated_failure_events:,}",
+            "Repeated failure indicator",
+            icon_name="triangle-alert"
+        )
+
+    q4, q5, q6 = st.columns(3)
+
+    with q4:
+        metric_card(
+            "NEW IP EVENTS",
+            f"{new_ip_events:,}",
+            "IP change indicator",
+            icon_name="globe"
+        )
+
+    with q5:
+        metric_card(
+            "NEW BROWSER EVENTS",
+            f"{new_browser_events:,}",
+            "Browser change indicator",
+            icon_name="monitor"
+        )
+
+    with q6:
+        metric_card(
+            "NEW OS EVENTS",
+            f"{new_os_events:,}",
+            "Operating system change indicator",
+            icon_name="laptop"
+        )
+
+    sequence_takeover_labels = (
+        int(sequence_df["Is Account Takeover"].sum())
+        if "Is Account Takeover" in sequence_df.columns
+        else 0
+    )
+
+    st.warning(
+        f"The sequence analysis contains {total_sequences:,} events, "
+        f"of which {sequence_takeover_labels:,} have an account takeover label. "
+        "These events should be treated as behavioural indicators, not confirmed attacks."
+    )
+
+    
+    section_title("Recommended security response")
+
+    response_data = pd.DataFrame({
+        "Priority": [
+            "HIGH",
+            "HIGH",
+            "MEDIUM",
+            "MEDIUM",
+            "MEDIUM"
+        ],
+        "Detection indicator": [
+            "Repeated failures followed by successful login",
+            "Random Forest risk score >= 0.80",
+            "New IP address",
+            "New browser or operating system",
+            "Unusual login time"
+        ],
+        "What to investigate": [
+            "Check the number and timing of failed attempts before success.",
+            "Review the flagged login and the user's recent authentication history.",
+            "Check whether the IP address is expected for the account.",
+            "Verify whether the user recently changed their device or browser.",
+            "Compare the login time with the user's normal activity."
+        ],
+        "Recommended security action": [
+            "Verify the user's identity. If compromise is suspected, reset credentials and review active sessions.",
+            "Send the record for manual security review and request additional authentication where appropriate.",
+            "Ask the user to confirm the login. Monitor if the IP change is unexpected.",
+            "Request additional verification if the change occurs alongside other suspicious indicators.",
+            "Monitor the account and investigate if unusual timing occurs with other risk signals."
+        ],
+        "Escalation": [
+            "Escalate if repeated failures and other suspicious signals are present.",
+            "Escalate if the user cannot verify the login or other evidence supports compromise.",
+            "Escalate if the IP is linked to other suspicious login activity.",
+            "Escalate if multiple device changes occur with unusual authentication behaviour.",
+            "Escalate if unusual timing is combined with repeated failures or unfamiliar devices."
+        ]
+    })
+
+    st.dataframe(
+        response_data,
+        width="stretch",
+        hide_index=True,
+        height=310
+    )
+
+    st.info(
+        "Security response guidance: These are investigation recommendations, "
+        "not automatic enforcement actions. A model prediction or a single "
+        "behavioural change does not confirm an account compromise. "
+        "Verify the user's identity and consider multiple indicators before "
+        "locking an account or resetting credentials."
+    )
+
+    st.caption(
+        "Priority levels are suggested operational priorities for this academic "
+        "project. They are not confirmed incident severity classifications."
+    )
+
+
 
 # =========================================================
 # PAGE 4 - MODEL PERFORMANCE
@@ -1161,48 +1599,34 @@ elif page == "Model Performance":
 
     page_heading(
         "Model performance",
-        "Evaluation of the selected Random Forest classifier on the test dataset."
+        "Compare Random Forest machine learning with rule-based login abuse detection."
     )
 
-    st.caption("Sidebar filters do not apply here: this page always uses the full test set.")
+    st.caption(
+        "Both methods are evaluated on the same held-out test dataset."
+    )
+
+    # -----------------------------------------------------
+    # RANDOM FOREST METRICS
+    # -----------------------------------------------------
 
     y_true = y_test
     y_prediction = y_pred
 
-    accuracy = accuracy_score(
-        y_true,
-        y_prediction
-    )
+    accuracy = accuracy_score(y_true, y_prediction)
+    precision = precision_score(y_true, y_prediction, zero_division=0)
+    recall = recall_score(y_true, y_prediction, zero_division=0)
+    f1 = f1_score(y_true, y_prediction, zero_division=0)
 
-    precision = precision_score(
-        y_true,
-        y_prediction,
-        zero_division=0
-    )
+    pr_auc = average_precision_score(y_true, y_prob)
 
-    recall = recall_score(
-        y_true,
-        y_prediction,
-        zero_division=0
-    )
-
-    f1 = f1_score(
-        y_true,
-        y_prediction,
-        zero_division=0
-    )
-
-    pr_auc = average_precision_score(
-        y_true,
-        y_prob
-    )
-
-    # ROC-AUC is undefined when the test set contains only one class
     roc_auc = (
         roc_auc_score(y_true, y_prob)
         if y_true.nunique() == 2
         else float("nan")
     )
+
+    section_title("Random Forest performance")
 
     m1, m2, m3 = st.columns(3)
 
@@ -1256,20 +1680,24 @@ elif page == "Model Performance":
             icon_name="chart-spline"
         )
 
-    section_title("Confusion matrix")
+    # -----------------------------------------------------
+    # RANDOM FOREST CONFUSION MATRIX
+    # -----------------------------------------------------
 
-    cm = confusion_matrix(
+    section_title("Random Forest confusion matrix")
+
+    rf_cm = confusion_matrix(
         y_true,
         y_prediction,
         labels=[0, 1]
     )
 
-    cm_fig = go.Figure(
+    rf_cm_fig = go.Figure(
         data=go.Heatmap(
-            z=cm,
+            z=rf_cm,
             x=["Predicted Normal", "Predicted Attack"],
             y=["Actual Normal", "Actual Attack"],
-            text=cm,
+            text=rf_cm,
             texttemplate="%{text}",
             colorscale=[
                 [0, "#E8EFF5"],
@@ -1280,7 +1708,7 @@ elif page == "Model Performance":
         )
     )
 
-    cm_fig.update_layout(
+    rf_cm_fig.update_layout(
         height=340,
         template="plotly_white",
         margin=dict(l=15, r=15, t=30, b=15),
@@ -1288,11 +1716,345 @@ elif page == "Model Performance":
     )
 
     st.plotly_chart(
-        cm_fig,
+        rf_cm_fig,
         width="stretch"
     )
 
-    section_title("Metric summary")
+    # -----------------------------------------------------
+    # RULE-BASED DETECTION
+    # -----------------------------------------------------
+
+    st.markdown("---")
+
+    section_title("Rule-based detection performance")
+
+    try:
+
+        rule_df = pd.read_csv(
+            BASE_DIR / "results" / "rule_based_test_predictions.csv"
+        )
+
+        required_columns = [
+            "Is Account Takeover",
+            "Rule Based Suspicious"
+        ]
+
+        missing_columns = [
+            col for col in required_columns
+            if col not in rule_df.columns
+        ]
+
+        if missing_columns:
+            raise ValueError(
+                f"Missing required columns: {missing_columns}"
+            )
+
+        rule_y_true = to_bool(
+            rule_df["Is Account Takeover"]
+        ).astype(int)
+
+        rule_y_pred = to_bool(
+            rule_df["Rule Based Suspicious"]
+        ).astype(int)
+
+        if len(rule_y_true) != len(y_true):
+            raise ValueError(
+                "Rule-based and Random Forest test datasets have different row counts."
+            )
+
+        if not np.array_equal(
+            rule_y_true.to_numpy(),
+            y_true.to_numpy()
+        ):
+            raise ValueError(
+                "Actual labels do not match between the two test datasets."
+            )
+
+        rule_accuracy = accuracy_score(
+            rule_y_true,
+            rule_y_pred
+        )
+
+        rule_precision = precision_score(
+            rule_y_true,
+            rule_y_pred,
+            zero_division=0
+        )
+
+        rule_recall = recall_score(
+            rule_y_true,
+            rule_y_pred,
+            zero_division=0
+        )
+
+        rule_f1 = f1_score(
+            rule_y_true,
+            rule_y_pred,
+            zero_division=0
+        )
+
+        r1, r2, r3, r4 = st.columns(4)
+
+        with r1:
+            metric_card(
+                "RULE ACCURACY",
+                f"{rule_accuracy * 100:.2f}%",
+                "Overall correct predictions",
+                icon_name="target"
+            )
+
+        with r2:
+            metric_card(
+                "RULE PRECISION",
+                f"{rule_precision * 100:.2f}%",
+                "Correct among flagged records",
+                icon_name="crosshair"
+            )
+
+        with r3:
+            metric_card(
+                "RULE RECALL",
+                f"{rule_recall * 100:.2f}%",
+                "Actual positive records detected",
+                icon_name="search"
+            )
+
+        with r4:
+            metric_card(
+                "RULE F1 SCORE",
+                f"{rule_f1:.4f}",
+                "Balance of precision and recall",
+                icon_name="scale"
+            )
+
+        # -------------------------------------------------
+        # COMPARISON TABLE
+        # -------------------------------------------------
+
+        st.markdown("---")
+
+        section_title("Random Forest vs Rule-Based comparison")
+
+        comparison_df = pd.DataFrame({
+            "Metric": [
+                "Accuracy",
+                "Precision",
+                "Recall",
+                "F1 Score"
+            ],
+            "Random Forest": [
+                accuracy,
+                precision,
+                recall,
+                f1
+            ],
+            "Rule-Based Detection": [
+                rule_accuracy,
+                rule_precision,
+                rule_recall,
+                rule_f1
+            ]
+        })
+
+        comparison_display = comparison_df.copy()
+
+        for col in [
+            "Random Forest",
+            "Rule-Based Detection"
+        ]:
+            comparison_display[col] = (
+                comparison_display[col] * 100
+            ).round(2).astype(str) + "%"
+
+        st.dataframe(
+            comparison_display,
+            width="stretch",
+            hide_index=True
+        )
+
+        # -------------------------------------------------
+        # COMPARISON CHART
+        # -------------------------------------------------
+
+        section_title("Performance metric comparison")
+
+        comparison_long = comparison_df.melt(
+            id_vars="Metric",
+            var_name="Detection Method",
+            value_name="Score"
+        )
+
+        fig = px.bar(
+            comparison_long,
+            x="Metric",
+            y="Score",
+            color="Detection Method",
+            barmode="group",
+            text=comparison_long["Score"].apply(
+                lambda value: f"{value * 100:.1f}%"
+            ),
+            color_discrete_map={
+                "Random Forest": "#1764F5",
+                "Rule-Based Detection": "#F5A623"
+            }
+        )
+
+        fig.update_traces(
+            textposition="outside"
+        )
+
+        fig.update_layout(
+            title="Random Forest vs Rule-Based Detection",
+            yaxis_title="Score",
+            xaxis_title="Evaluation metric",
+            yaxis=dict(
+                tickformat=".0%",
+                range=[0, 1.15]
+            )
+        )
+
+        show_chart(fig, 400)
+
+        # -------------------------------------------------
+        # CONFUSION MATRIX COMPARISON
+        # -------------------------------------------------
+
+        section_title("Confusion matrix comparison")
+
+        rule_cm = confusion_matrix(
+            rule_y_true,
+            rule_y_pred,
+            labels=[0, 1]
+        )
+
+        cm_left, cm_right = st.columns(2)
+
+        with cm_left:
+
+            st.markdown("**Random Forest**")
+
+            fig = go.Figure(
+                data=go.Heatmap(
+                    z=rf_cm,
+                    x=["Normal", "Attack"],
+                    y=["Normal", "Attack"],
+                    text=rf_cm,
+                    texttemplate="%{text}",
+                    colorscale="Blues",
+                    showscale=False
+                )
+            )
+
+            fig.update_layout(
+                height=320,
+                template="plotly_white",
+                margin=dict(l=10, r=10, t=25, b=10),
+                yaxis=dict(autorange="reversed")
+            )
+
+            st.plotly_chart(
+                fig,
+                width="stretch"
+            )
+
+        with cm_right:
+
+            st.markdown("**Rule-Based Detection**")
+
+            fig = go.Figure(
+                data=go.Heatmap(
+                    z=rule_cm,
+                    x=["Normal", "Attack"],
+                    y=["Normal", "Attack"],
+                    text=rule_cm,
+                    texttemplate="%{text}",
+                    colorscale="Oranges",
+                    showscale=False
+                )
+            )
+
+            fig.update_layout(
+                height=320,
+                template="plotly_white",
+                margin=dict(l=10, r=10, t=25, b=10),
+                yaxis=dict(autorange="reversed")
+            )
+
+            st.plotly_chart(
+                fig,
+                width="stretch"
+            )
+
+        # -------------------------------------------------
+        # PERFORMANCE INTERPRETATION
+        # -------------------------------------------------
+
+        st.markdown("---")
+
+        section_title("What do these results tell us?")
+
+        if f1 > rule_f1:
+
+            st.success(
+                "Random Forest achieved a higher F1 score than "
+                "Rule-Based Detection on this test dataset."
+            )
+
+        elif f1 < rule_f1:
+
+            st.info(
+                "Rule-Based Detection achieved a higher F1 score "
+                "than Random Forest on this test dataset."
+            )
+
+        else:
+
+            st.info(
+                "Both methods achieved the same F1 score."
+            )
+
+        st.markdown(f"""
+        **Random Forest**
+        - Precision: {precision * 100:.2f}%
+        - Recall: {recall * 100:.2f}%
+        - F1 Score: {f1:.4f}
+
+        **Rule-Based Detection**
+        - Precision: {rule_precision * 100:.2f}%
+        - Recall: {rule_recall * 100:.2f}%
+        - F1 Score: {rule_f1:.4f}
+
+        The comparison helps evaluate how a machine learning approach
+        performs against simple predefined security rules.
+
+        A high accuracy score alone does not guarantee effective
+        threat detection, especially when takeover events are rare.
+        """)
+
+        st.caption(
+            "Both approaches are evaluated against the same actual "
+            "test labels. Rule-based detection uses predefined behavioural "
+            "conditions; Random Forest uses learned patterns."
+        )
+
+    except Exception as e:
+
+        st.error(
+            f"Unable to load or compare rule-based results: {e}"
+        )
+
+        st.info(
+            "Check that results/rule_based_test_predictions.csv exists "
+            "and contains the required prediction and target columns."
+        )
+
+    # -----------------------------------------------------
+    # RANDOM FOREST METRIC SUMMARY
+    # -----------------------------------------------------
+
+    st.markdown("---")
+
+    section_title("Random Forest metric summary")
 
     report_df = pd.DataFrame({
         "Metric": [
@@ -1320,9 +2082,11 @@ elif page == "Model Performance":
     )
 
     st.caption(
-        f"Decision threshold: {THRESHOLD:.2f}. Accuracy should be interpreted "
-        "carefully because the dataset has a highly imbalanced target."
+        f"Random Forest decision threshold: {THRESHOLD:.2f}. "
+        "Accuracy should be interpreted carefully because the dataset "
+        "has a highly imbalanced target."
     )
+
 
 
 # =========================================================
