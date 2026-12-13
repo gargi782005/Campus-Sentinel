@@ -1,0 +1,14 @@
+# Large dataset archive
+dataset.rar
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Raw dataset
+dataset/raw/
+
+# Temporary files
+*.log
+.DS_Store

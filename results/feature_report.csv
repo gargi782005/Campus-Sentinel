@@ -1,0 +1,15 @@
+Feature Name,Description
+Login Hour,Hour of login
+Login Day,Day of login
+Is Weekend,Whether login occurred on weekend
+Is Night Login,Whether login occurred at night
+User Previous Attempts,Previous login attempts by user
+User Previous Failed Logins,Previous failed logins by user
+User Previous Success Logins,Previous successful logins by user
+User Previous Failure Rate,Historical user failure rate
+User Time Since Previous Login,Seconds since previous user login
+Is New IP Compared to Previous Login,IP differs from previous user login
+Is New Browser Compared to Previous Login,Browser differs from previous user login
+Is New OS Compared to Previous Login,Operating system differs from previous user login
+IP Previous Attempts,Previous attempts from this IP
+IP Previous Failed Logins,Previous failed attempts from this IP

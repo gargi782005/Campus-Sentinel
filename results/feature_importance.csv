@@ -1,0 +1,19 @@
+Feature,Importance
+Country,0.29856529845888036
+Browser Name and Version,0.20746516953761335
+Device Type,0.13024314519943564
+OS Name and Version,0.09610362396629679
+IP Previous Attempts,0.040665319342415844
+Login Day,0.029433800241475738
+Login Hour,0.027786926845033595
+User Time Since Previous Login,0.027740131496032678
+User Previous Success Logins,0.024446261798727043
+User Previous Attempts,0.02336115346392617
+Is New IP Compared to Previous Login,0.022358098486044274
+IP Previous Failed Logins,0.018851222207521133
+User Previous Failed Logins,0.014421058981165708
+User Previous Failure Rate,0.013332575698119414
+Is New Browser Compared to Previous Login,0.008552557097993125
+Is New OS Compared to Previous Login,0.006533932186063328
+Is Weekend,0.005419121043040031
+Is Night Login,0.004720603950215841
